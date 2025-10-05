@@ -1,0 +1,11 @@
+SilverStripe\SiteConfig\SiteConfig:
+  extensions:
+    - App\Extensions\CustomSiteConfiguration
+
+SilverStripe\Security\Member:
+  extensions:
+    - App\Extensions\MemberExtension
+
+SilverStripe\Forms\GridField\GridFieldDetailForm_ItemRequest:
+  extensions:
+    - App\Extensions\GridFieldItemRequestExtension

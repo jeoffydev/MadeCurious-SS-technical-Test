@@ -4,7 +4,7 @@ namespace SSTechInterview\Test\Unit;
 
 use SilverStripe\Dev\FunctionalTest;
 use SilverStripe\Security\Security;
-use SSTechInterview\Page\InterviewCandidatePage;
+use SSTechInterview\MadeCuriousCandidate\InterviewCandidatePage;
 
 class InterviewCandidateControllerTest extends FunctionalTest
 {
@@ -20,15 +20,16 @@ class InterviewCandidateControllerTest extends FunctionalTest
         $page->publishSingle();
     }
 
-    public function testFormValidation()
+    /**
+     * Fail with missing fields
+     * Tell session this is the last page/form we visited 
+     * */
+    public function testFormValidation_With_Failed_Message()
     {
-        // Fail with missing fields
-
-        // Tell session this is the last page/form we visited
         $this->get('/apply/');
         $response = $this->post('/apply/CandidateSubmissionForm/', [
             'Name' => 'Test Candidate',
-            'CoverLetter' => 'Hullo',
+            'CoverLetter' => 'Lorem ipsum dolor sit amet',
             'CV' => 'Fake',
         ]);
         $body = $response->getBody();
@@ -37,15 +38,20 @@ class InterviewCandidateControllerTest extends FunctionalTest
             'Your cover letter should be at least 20 words',
             $body,
             'Should validate CoverLetter field'
-        );
+        ); 
+    }
 
-        // Not fail on supplied fields
-
-        // Tell session this is the last page/form we visited
+    /**
+     * Not fail on supplied fields
+     * Tell session this is the last page/form we visited
+     * Added more than 20 words 
+     * */
+    public function testFormValidation_With_Success_Message()
+    {
         $this->get('/apply/');
         $response = $this->post('/apply/CandidateSubmissionForm/', [
             'Name' => 'Test Candidate',
-            'CoverLetter' => 'I would like 1 job please',
+            'CoverLetter' => 'I would like 1 job please and this is too long. More than 20 words in here with success message to verify',
             'CV' => 'Fake',
         ]);
         $body = $response->getBody();
