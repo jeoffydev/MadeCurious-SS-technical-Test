@@ -21,6 +21,7 @@ class InterviewCandidate extends DataObject
     private static $summary_fields = [
         'Name' => 'Candidate Name',
         'CoverLetter' => 'Cover Letter',
+        'Status' => 'Status'
     ];
 
     private static $has_one = [
@@ -31,20 +32,31 @@ class InterviewCandidate extends DataObject
         'CV'
     ];
 
+    //https://docs.silverstripe.org/en/6/developer_guides/model/how_tos/dynamic_default_fields/
+    // Added default to Status
+    private static $defaults = [
+        'Status' => 'Pending',
+    ];
+
     // Added Status dropdown field
     public function getCMSFields()
     {
         $fields = parent::getCMSFields();
-        $fields->replaceField('Status', DropdownField::create(
-            'Status',
-            'Status',
-            [
+        //https://api.silverstripe.org/3/DropdownField.html
+        $dropDownFieldOptions =  [
                 'Pending' => 'Pending',
                 'Approved' => 'Approved', 
                 'Declined' => 'Declined'
-            ]
-        )->setEmptyString('Select Status'));
-
+            ]; 
+        // Fix some error popup issue which shows randomly when creating new candidate   
+        $fields->insertAfter(
+            'CoverLetter',
+            DropdownField::create(
+                'Status', // DB field name
+                'Select Candidate Status', // Label field name
+                $dropDownFieldOptions // options status
+            )->setEmptyString('Select Status')
+        );
         return $fields;
     }
 
