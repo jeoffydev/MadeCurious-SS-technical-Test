@@ -41,7 +41,7 @@ Please also document any assumptions you make along the way.
 2. My own preference usign SOLID principles guide folder structure by separation of concerns, and low coupling, more maintainable, scalable, and understandable code. Restructuring of the folder (from folders Model, Controller, Page) so it's easy to maintain by namespace and use of the template folder directory
 3. to fix the Form that is not showing in InterviewCandidatePage.ss is that the InterviewCandidatePage class was not linked to the controller 
 https://docs.silverstripe.org/en/6/developer_guides/controllers/introduction/. It mentioned that if you find that your controllers are in a different namespace (Restructured and modified the namespace) then you'll need to define the correct controller in the controller_name configuration property. 
-4. Added the SSViewer - InterviewCandidatePage.ss inside the templates/SSTechInterview/{...}/Layout with the same directory in Class namespace 
+4. Added the SSViewer - InterviewCandidatePage.ss inside the themes/simple/templates/SSTechInterview/{...}/Layout with the same directory in Class namespace 
 5. Form fixed validation - https://share.vidyard.com/watch/3id1rDW2wiSckDgx2P91jW and replace strlen() with str_word_count() to count words instead of characters
 6. Added name in the success message 
 7. Fixed test with result - OK (2 tests, 2 assertions) - https://share.vidyard.com/watch/EkQVBUcKcRb4zjQ23ihVF7
